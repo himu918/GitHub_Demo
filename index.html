@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Multi-Section Website</title>
+  <meta name="description" content="A small responsive website with hero, features and contact sections.">
+  <style>
+    :root{--bg:#f7fafc;--card:#ffffff;--accent:#2563eb;--muted:#6b7280;--radius:12px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:var(--bg);color:#0f172a;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{background:linear-gradient(90deg,rgba(255,255,255,0.6),rgba(255,255,255,0.3));backdrop-filter:blur(6px);position:sticky;top:0;z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{font-weight:700;color:var(--accent);font-size:1.1rem}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{color:inherit;text-decoration:none;font-weight:500}
+    .btn{background:var(--accent);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;padding:48px 0}
+    .hero .title{font-size:clamp(1.6rem,3vw,2.6rem);margin:0}
+    .hero p{color:var(--muted);margin:10px 0 0}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    form input,form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8}
+    form textarea{min-height:120px;resize:vertical}
+    footer{padding:28px 0;color:var(--muted);font-size:0.9rem}
+    /* Responsive */
+    @media(min-width:900px){.hero{grid-template-columns:1fr 420px}}
+    /* Mobile nav */
+    .mobile-toggle{display:none;border:0;background:transparent;font-size:1.1rem}
+    @media(max-width:720px){nav ul{display:none} .mobile-toggle{display:block}}
+    .nav-open nav ul{display:flex;flex-direction:column;background:transparent;position:absolute;right:24px;top:64px;padding:12px;border-radius:8px;box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">MySite</div>
+      <button class="mobile-toggle" aria-controls="site-nav" aria-expanded="false">☰</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div>
+        <h1 class="title">Build beautiful experiences, fast.</h1>
+        <p>Create responsive websites with clean markup and minimal code. This starter includes sections for features and contact so you can iterate quickly.</p>
+        <p style="margin-top:18px"><a class="btn" href="#contact">Get in touch</a></p>
+      </div>
+      <aside class="card">
+        <h3 style="margin-top:0">Quick start</h3>
+        <p style="color:var(--muted)">Copy this file and customize the content. No build step required.</p>
+        <ul style="color:var(--muted)">
+          <li>Responsive layout</li>
+          <li>Accessible navigation</li>
+          <li>Contact form placeholder</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="about" style="margin-top:36px">
+      <h2>About</h2>
+      <p style="color:var(--muted)">This simple template demonstrates a small, modern website layout suitable for landing pages and documentation.</p>
+    </section>
+
+    <section id="features" style="margin-top:28px">
+      <h2>Features</h2>
+      <div class="features">
+        <div class="card"><h3>Responsive</h3><p style="color:var(--muted)">Looks great on mobile and desktop.</p></div>
+        <div class="card"><h3>Accessible</h3><p style="color:var(--muted)">Simple semantic HTML and keyboard-friendly nav.</p></div>
+        <div class="card"><h3>Fast</h3><p style="color:var(--muted)">No dependencies — single file for quick iteration.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="contactForm">
+          <div class="row">
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+          </div>
+          <div style="margin-top:12px">
+            <textarea id="message" name="message" placeholder="Message" required></textarea>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+            <button type="submit" class="btn">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer style="margin-top:36px">
+      <div class="container" style="padding:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <div>© <span id="year"></span> MySite</div>
+          <div style="color:var(--muted)">Made with care.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const toggle = document.querySelector('.mobile-toggle');
+    const header = document.querySelector('header');
+    toggle.addEventListener('click', ()=>{
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      header.classList.toggle('nav-open');
+    });
+
+    // Simple client-side form handling
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){
+        alert('Please complete all fields.');
+        return;
+      }
+      // Placeholder: wire up to your backend or email service
+      alert('Thanks, ' + name + '! Message received (demo only).');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
