@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWebsite - Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7ff;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            width: 100%;
+            padding: 18px 8%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+        }
+
+        .nav-btn {
+            padding: 10px 18px;
+            background: #667eea;
+            color: white !important;
+            border-radius: 7px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ffe082;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* About */
+        .about {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            max-width: 650px;
+            margin: 0 auto 45px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .about-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .about-card {
+            flex: 1;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .about-card .icon {
+            font-size: 45px;
+            margin-bottom: 18px;
+        }
+
+        .about-card h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Services */
+        .services {
+            padding: 80px 8%;
+            background: white;
+            text-align: center;
+        }
+
+        .service-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .service-card {
+            width: 320px;
+            padding: 30px;
+            background: #f5f7ff;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card h3 {
+            margin: 15px 0 10px;
+            color: #667eea;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .service-icon {
+            font-size: 40px;
+        }
+
+        /* Call To Action */
+        .cta {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 30px;
+            font-size: 17px;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer .footer-links {
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 550px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .about-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+
+        <div class="logo">
+            MyWebsite
+        </div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="registration.html">Register</a></li>
+            <li>
+                <a href="login.html" class="nav-btn">Login</a>
+            </li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome to <span>MyWebsite</span>
+            </h1>
+
+            <p>
+                Discover a simple, modern and user-friendly
+                digital experience. Join us today and explore
+                everything our platform has to offer.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="registration.html" class="btn btn-primary">
+                    Get Started
+                </a>
+
+                <a href="about.html" class="btn btn-secondary">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about">
+
+        <h2 class="section-title">
+            Why Choose Us?
+        </h2>
+
+        <p class="section-subtitle">
+            We focus on creating simple, attractive and
+            reliable web experiences for everyone.
+        </p>
+
+        <div class="about-container">
+
+            <div class="about-card">
+
+                <div class="icon">💡</div>
+
+                <h3>Modern Design</h3>
+
+                <p>
+                    Clean and modern designs that provide
+                    an enjoyable experience for every user.
+                </p>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <div class="icon">⚡</div>
+
+                <h3>Fast Performance</h3>
+
+                <p>
+                    Our pages are designed to load quickly
+                    and work smoothly across devices.
+                </p>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <div class="icon">🔒</div>
+
+                <h3>Secure</h3>
+
+                <p>
+                    We care about user privacy and provide
+                    a safe and reliable online experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services">
+
+        <h2 class="section-title">
+            Our Features
+        </h2>
+
+        <p class="section-subtitle">
+            Explore some of the features available on our platform.
+        </p>
+
+
+        <div class="service-container">
+
+            <div class="service-card">
+
+                <div class="service-icon">🌐</div>
+
+                <h3>Easy Access</h3>
+
+                <p>
+                    Access our website easily from your
+                    computer, tablet or smartphone.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">👤</div>
+
+                <h3>User Account</h3>
+
+                <p>
+                    Create your personal account and enjoy
+                    a personalized experience.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">📱</div>
+
+                <h3>Responsive</h3>
+
+                <p>
+                    Our website automatically adjusts to
+                    different screen sizes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Call To Action -->
+    <section class="cta">
+
+        <h2>Ready to Get Started?</h2>
+
+        <p>
+            Create your account today and become a part
+            of our growing community.
+        </p>
+
+        <a href="registration.html" class="btn btn-primary">
+            Create Account
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="registration.html">Register</a>
+
+            <a href="login.html">Login</a>
+
+        </div>
+
+        <p>
+            &copy; 2026 MyWebsite. All Rights Reserved.
+        </p>
+
+        <p>
+            Designed with ❤️ using HTML & CSS
+        </p>
+
+    </footer>
+
+</body>
+</html>
